@@ -1,0 +1,38 @@
+name: Check DoE Exams
+
+on:
+  schedule:
+    - cron: '0 */3 * * *'  # Runs automatically every 3 hours
+  workflow_dispatch:       # Allows manual testing anytime
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          pip install requests playwright
+          playwright install chromium
+
+      - name: Run exam checker
+        env:
+          WHATSAPP_PHONE: ${{ secrets.WHATSAPP_PHONE }}
+          CALLMEBOT_KEY: ${{ secrets.CALLMEBOT_KEY }}
+        run: python checker.py
+
+      - name: Save updated exam list
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add seen_exams.txt
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Update seen exams" && git push)
