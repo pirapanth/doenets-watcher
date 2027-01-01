@@ -4,8 +4,8 @@ from playwright.sync_api import sync_playwright
 
 URL = "https://doenets.lk"
 STATE_FILE = "seen_exams.txt"
-BOT_TOKEN = os.environ["9019692822:AAEAlqNJBSx-VA_OkcLxbLeRSZN9hbwA64I"]
-CHAT_ID = os.environ["5650149322"]
+BOT_TOKEN = os.environ["TELEGRAM_TOKEN"]
+CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
 
 def send_telegram(message):
     api_url = f"https://telegram.org{BOT_TOKEN}/sendMessage"
