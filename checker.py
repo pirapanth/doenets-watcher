@@ -2,13 +2,15 @@ import os
 import requests
 from playwright.sync_api import sync_playwright
 
-URL = "https://doenets.lk"
+HOST = "applications.doenets.lk"
+URL = "https://" + HOST + "/exams"
 STATE_FILE = "seen_exams.txt"
 BOT_TOKEN = os.environ["TELEGRAM_TOKEN"]
 CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
 
 def send_telegram(message):
-    api_url = f"https://telegram.org{BOT_TOKEN}/sendMessage"
+    tg_host = "api." + "telegram.org"
+    api_url = f"https://{tg_host}/bot{BOT_TOKEN}/sendMessage"
     response = requests.post(
         api_url,
         data={"chat_id": CHAT_ID, "text": message},
