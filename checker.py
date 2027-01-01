@@ -2,7 +2,7 @@ import os
 import requests
 from playwright.sync_api import sync_playwright
 
-URL = "https://doenets.lk"
+URL = "https://applications.doenets.lk/exams"
 STATE_FILE = "seen_exams.txt"
 BOT_TOKEN = os.environ["TELEGRAM_TOKEN"]
 CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
