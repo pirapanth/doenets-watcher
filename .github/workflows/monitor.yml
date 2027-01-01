@@ -26,8 +26,8 @@ jobs:
 
       - name: Run exam checker
         env:
-          WHATSAPP_PHONE: ${{ secrets.WHATSAPP_PHONE }}
-          CALLMEBOT_KEY: ${{ secrets.CALLMEBOT_KEY }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python checker.py
 
       - name: Save updated exam list
